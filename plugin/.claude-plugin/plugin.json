@@ -1,0 +1,6 @@
+{
+  "name": "owasp-top10",
+  "version": "1.0.0",
+  "description": "Audit OWASP Top 10 (2021) de n'importe quelle application web : relecture du code, dépendances, tests en boîte noire, rapport et corrections.",
+  "license": "MIT"
+}

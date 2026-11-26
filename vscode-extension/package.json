@@ -1,0 +1,42 @@
+{
+  "name": "owasp-top10-audit",
+  "displayName": "Audit OWASP Top 10",
+  "description": "Fait passer le projet ouvert au test OWASP Top 10 (2021) avec Claude Code : relecture du code, tests en boîte noire, rapport et corrections.",
+  "version": "1.0.2",
+  "publisher": "spring-sa0",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/spring-sa0/owasp-top10-audit" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Linters", "Other"],
+  "keywords": ["owasp", "securite", "audit", "claude"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "owaspTop10.audit", "title": "Auditer ce projet (OWASP Top 10)", "category": "OWASP", "icon": "$(shield)" },
+      { "command": "owaspTop10.auditUrl", "title": "Auditer ce projet avec tests sur une URL…", "category": "OWASP" },
+      { "command": "owaspTop10.ouvrirRapport", "title": "Ouvrir le dernier rapport d'audit", "category": "OWASP" }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "command": "owaspTop10.audit", "when": "explorerResourceIsFolder", "group": "owasp@1" },
+        { "command": "owaspTop10.auditUrl", "when": "explorerResourceIsFolder", "group": "owasp@2" }
+      ]
+    },
+    "configuration": {
+      "title": "Audit OWASP Top 10",
+      "properties": {
+        "owaspTop10.commandeClaude": {
+          "type": "string",
+          "default": "",
+          "description": "Chemin de claude.exe. Vide : recherche automatique (~/.local/bin, puis l'extension Claude Code)."
+        },
+        "owaspTop10.urlParDefaut": {
+          "type": "string",
+          "default": "http://localhost:8080",
+          "description": "URL proposée pour les tests en boîte noire (instance locale ou de test, jamais la production)."
+        }
+      }
+    }
+  }
+}

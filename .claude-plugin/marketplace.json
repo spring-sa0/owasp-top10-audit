@@ -1,0 +1,12 @@
+{
+  "name": "owasp-top10-audit",
+  "description": "Audit OWASP Top 10 (2021) des applications web avec Claude Code.",
+  "owner": { "name": "spring-sa0" },
+  "plugins": [
+    {
+      "name": "owasp-top10",
+      "source": "./plugin",
+      "description": "Relecture du code, dépendances, tests en boîte noire, rapport et corrections selon l'OWASP Top 10 (2021)."
+    }
+  ]
+}
